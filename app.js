@@ -205,63 +205,53 @@ function jgDashboard({engine:e,pulse:a,emergencyBuffer:buf,allocationPolicy:pol,
       label=t=>h("div",{className:"jg-kpi-label"},t),
       runway=a.estimatedMonthlyBurn>0?`${a.runwayMonths.toLocaleString("id-ID",{maximumFractionDigits:1})} bulan`:"Belum ada biaya rutin",
       maxPL=Math.max(pnl.revenue,pnl.expense,1),
-      chip=(tone,text)=>h("span",{className:"jg-chip jg-chip-"+tone},text);
+      chip=(tone,text)=>h("span",{className:"jg-st jg-st-"+tone},h("i",{"aria-hidden":"true"}),text);
   let kpis=h("section",{className:"jg-kpis","aria-label":"Indikator utama"},
-    card("",label("TOTAL KAS & BANK"),h("div",{className:"jg-kpi-value"},D(total)),
-      h("div",{className:"jg-kpi-micro"},"Utama ",h("b",null,jgJt(a.mainBankBalance))," · Cadangan ",h("b",null,jgJt(a.reserveBankBalance))," · Tunai ",h("b",null,jgJt(a.pettyCashBalance))),
-      h("div",{className:"jg-kpi-foot"},"Runway ",h("b",null,runway))),
-    card("jg-card-green",label("KAS AMAN DIBAGI"),h("div",{className:"jg-kpi-value"},D(a.safeToDistributeCash)),
-      h("div",{className:"jg-kpi-micro"},"Setelah utang vendor & buffer"),
-      h("div",{className:"jg-kpi-foot"},h("span",{className:"jg-buffer-pill"},buf>0?`Buffer ${jgJt(buf)} aktif`:"Buffer belum diatur"),h("button",{type:"button",className:"jg-link jg-link-light",onClick:go("profit-split")},"Bagi Hasil →"))),
-    card("",label("PIUTANG & UTANG"),
+    card("",label("Total kas & bank"),h("div",{className:"jg-kpi-value"},D(total)),
+      h("div",{className:"jg-kpi-micro jg-icons"},[["Rekening utama",a.mainBankBalance,["M3 21h18","M5 21v-9","M9.5 21v-9","M14.5 21v-9","M19 21v-9","M12 3 21 9H3z"]],["Rekening cadangan",a.reserveBankBalance,["M12 21s7-3.5 7-9V5.5L12 3 5 5.5V12c0 5.5 7 9 7 9z"]],["Kas tunai",a.pettyCashBalance,["M3 7a2 2 0 0 1 2-2h13v4","M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z","M16 14.5h.01"]]].filter(x=>x[1]!==0).map(x=>h("span",{key:x[0],className:"jg-ico",title:`${x[0]} ${D(x[1])}`,"aria-label":`${x[0]} ${D(x[1])}`},jgIcon(x[2],14,{strokeWidth:1.75}),jgJt(x[1]))))),
+    card("jg-card-green",h("div",{className:"jg-kpi-head"},label("Kas aman dibagi"),h(jgKebab,{light:!0,items:[{label:"Buka Bagi Hasil Tim",onClick:go("profit-split")}]})),h("div",{className:"jg-kpi-value"},D(a.safeToDistributeCash))),
+    card("",h("div",{className:"jg-kpi-head"},label("Piutang & utang"),lateInv>0&&h("span",{className:"jg-late",title:`${lateInv} invoice terlambat`,"aria-label":`${lateInv} invoice terlambat`},h("svg",{width:14,height:14,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.75,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true"},h("path",{d:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4"}),h("path",{d:"M14 2v6h6"}),h("circle",{cx:17,cy:17,r:5}),h("path",{d:"M17 15v2.2l1.4 1"})),lateInv)),
       h("div",{className:"jg-ar-rows"},
         h("div",{className:"jg-ar-row"},h("span",null,h("i",{className:"jg-dot"}),"Piutang klien"),h("b",{className:a.unpaidAR>0?"jg-amber":void 0},D(a.unpaidAR))),
-        h("div",{className:"jg-ar-row"},h("span",null,h("i",{className:"jg-dot"}),"Utang vendor"),h("b",{className:a.unpaidAP>0?"jg-red":void 0},D(a.unpaidAP)))),
-      h("div",{className:"jg-kpi-foot"},h("span",null,lateInv>0?`${lateInv} invoice terlambat`:"Tidak ada invoice terlambat"),h("span",null,billsSoon>0?`${billsSoon} utang jatuh tempo ≤ 7 hari`:"Tidak ada utang mendesak"))),
-    card("",h("div",{className:"jg-kpi-head"},label("LABA BERSIH"),pnl.revenue>0&&h("span",{className:"jg-margin"},`Margin ${pnl.margin.toLocaleString("id-ID",{maximumFractionDigits:1})}%`)),
+        h("div",{className:"jg-ar-row"},h("span",null,h("i",{className:"jg-dot"}),"Utang vendor"),h("b",{className:a.unpaidAP>0?"jg-red":void 0},D(a.unpaidAP))))),
+    card("",h("div",{className:"jg-kpi-head"},label("Laba bersih"),pnl.revenue>0&&h("span",{className:"jg-ico jg-margin-ico"+(pnl.margin<0?" jg-red":""),title:`Margin ${pnl.margin.toLocaleString("id-ID",{maximumFractionDigits:1})}%`,"aria-label":`Margin ${pnl.margin.toLocaleString("id-ID",{maximumFractionDigits:1})}%`},jgIcon(pnl.margin<0?["M22 17l-8.5-8.5-5 5L2 7","M16 17h6v-6"]:["M22 7l-8.5 8.5-5-5L2 17","M16 7h6v6"],14,{strokeWidth:1.75}),`${pnl.margin.toLocaleString("id-ID",{maximumFractionDigits:1})}%`)),
       h("div",{className:"jg-kpi-value "+(pnl.net<0?"jg-red":pnl.net>0?"jg-green":"")},D(pnl.net)),
-      h("div",{className:"jg-pl"},
+      (pnl.revenue===0&&pnl.expense===0)?h("div",{className:"jg-kpi-micro"},"Belum ada transaksi bulan ini"):h("div",{className:"jg-pl"},
         h("div",{className:"jg-pl-row"},h("span",null,"Pendapatan"),h("span",{className:"jg-pl-bar"},h("i",{style:{width:`${pnl.revenue/maxPL*100}%`,background:"#2F7A55"}})),h("b",null,jgJt(pnl.revenue))),
         h("div",{className:"jg-pl-row"},h("span",null,"Biaya"),h("span",{className:"jg-pl-bar"},h("i",{style:{width:`${pnl.expense/maxPL*100}%`,background:"#C98A2E"}})),h("b",null,jgJt(pnl.expense))))));
-  let legend=(color,name,val)=>h("div",null,h("div",{className:"jg-legend-name"},h("i",{style:{background:color}}),name),h("div",{className:"jg-legend-val"},jgJt(val)));
-  let proj=(name,pct)=>h("div",{className:"jg-proj"},h("div",{className:"jg-muted-sm"},`${name} · ${pct.toLocaleString("id-ID",{maximumFractionDigits:1})}%`),h("div",{className:"jg-proj-val"},D(Math.round(Math.max(0,a.safeToDistributeCash)*pct/100))));
+  let legend=(color,name,val)=>h("div",{className:"jg-ledger-row"},h("span",{className:"jg-legend-name"},h("i",{style:{background:color}}),name),h("b",null,D(val)));
+  let proj=(name,pct)=>h("div",{className:"jg-ledger-row"},h("span",{className:"jg-legend-name"},name,h("span",{className:"jg-pct"},`${pct.toLocaleString("id-ID",{maximumFractionDigits:1})}%`)),h("b",null,D(Math.round(Math.max(0,a.safeToDistributeCash)*pct/100))));
   let alloc=card("jg-panel",
     h("div",{className:"jg-panel-head"},h("h2",null,"Alokasi Kas"),h("span",{className:"jg-muted-sm"},`dari ${D(total)}`)),
     total>0?[
       h("div",{key:"bar",className:"jg-stack",role:"img","aria-label":`Siap bagi ${Math.round(segSafe)}%, cadangan ${Math.round(segRes)}%, utang ${Math.round(segAP)}%, buffer ${Math.round(segBuf)}%`},
         h("i",{style:{width:segSafe+"%",background:"#183A2D"}}),h("i",{style:{width:segRes+"%",background:"#6E9F88"}}),h("i",{style:{width:segAP+"%",background:"#C98A2E"}}),h("i",{style:{width:segBuf+"%",background:"#D9D5CB"}})),
-      h("div",{key:"leg",className:"jg-legend"},legend("#183A2D","Siap bagi",a.safeToDistributeCash),legend("#6E9F88","Cadangan",a.reserveBankBalance),legend("#C98A2E","Utang",a.unpaidAP),legend("#D9D5CB","Buffer",Math.min(buf,Math.max(0,total)))),
-      h("div",{key:"proj",className:"jg-proj-wrap"},h("div",{className:"jg-kpi-label"},"PROYEKSI BAGI HASIL DARI KAS AMAN"),
-        h("div",{className:"jg-proj-grid"},proj("Tim",pol.distributablePct),proj("Cadangan",pol.reservePct),proj("Ditahan",pol.retainedPct)))]
+      h("div",{key:"leg",className:"jg-ledger"},legend("#183A2D","Siap bagi",a.safeToDistributeCash),legend("#6E9F88","Cadangan",a.reserveBankBalance),legend("#C98A2E","Utang",a.unpaidAP),legend("#D9D5CB","Buffer",Math.min(buf,Math.max(0,total))))]
     :[h("div",{key:"e1",className:"jg-stack jg-stack-empty"}),h("p",{key:"e2",className:"jg-empty"},"Muncul setelah saldo awal diisi.")]);
   let shown=att.slice(0,6);
   let attention=card("jg-panel",
-    h("div",{className:"jg-panel-head"},h("h2",null,"Perlu Perhatian ",h("span",{className:"jg-count"},`(${att.length})`)),h("span",{className:"jg-muted-sm"},"14 hari ke depan")),
+    h("div",{className:"jg-panel-head"},h("h2",null,"Perlu Perhatian ",h("span",{className:"jg-count"},`(${att.length})`)),h("div",{className:"jg-head-tools"},h("span",{className:"jg-muted-sm"},"14 hari ke depan"),h(jgKebab,{items:[{label:"Kelola tagihan",onClick:go("projects")},{label:"Kelola utang",onClick:go("cash-expenses")},{label:"Kelola perpanjangan",onClick:go("renewals")}]}))),
     att.length===0?h("p",{className:"jg-empty"},"Tidak ada tagihan, utang, atau perpanjangan dalam 14 hari ke depan."):
     h("ul",{className:"jg-att"},shown.map((it,i)=>h("li",{key:i},h("button",{type:"button",className:"jg-att-row",onClick:go(it.go)},
       chip(jgTone(it.diff),jgWhenLabel(it.diff,it.date)),
-      h("span",{className:"jg-att-text"},h("span",{className:"jg-att-title"},it.title),h("span",{className:"jg-muted-sm"},it.sub)),
+      h("span",{className:"jg-att-text",title:it.sub},h("span",{className:"jg-att-title"},it.title)),
       h("span",{className:"jg-att-amt"},D(it.amount)))))),
-    att.length>shown.length&&h("div",{className:"jg-muted-sm"},`+${att.length-shown.length} lainnya`),
-    h("div",{className:"jg-panel-links"},
-      h("button",{type:"button",className:"jg-link",onClick:go("projects")},"Kelola tagihan →"),
-      h("button",{type:"button",className:"jg-link",onClick:go("cash-expenses")},"Kelola utang →"),
-      h("button",{type:"button",className:"jg-link",onClick:go("renewals")},"Kelola perpanjangan →")));
+    att.length>shown.length&&h("div",{className:"jg-muted-sm"},`+${att.length-shown.length} lainnya`));
   let nextMs=pid=>{let p=e.projects.find(x=>x.id===pid);return(p?.milestones||[]).filter(m=>m.status!=="PAID").sort((x,y)=>x.sequenceNo-y.sequenceNo)[0]};
   let projTable=card("jg-panel",
     h("div",{className:"jg-panel-head"},h("h2",null,"Proyek Aktif ",h("span",{className:"jg-count"},`(${projs.length})`)),
-      h("div",{className:"jg-panel-meta"},h("span",null,"Retainer aktif ",h("b",null,`${D(a.monthlyRetainerMRR)}/bln`)),h("button",{type:"button",className:"jg-link",onClick:go("projects")},"Kelola proyek →"))),
+      h("div",{className:"jg-panel-meta"},h("button",{type:"button",className:"jg-link",onClick:go("projects")},"Kelola proyek →"))),
     projs.length===0?h("p",{className:"jg-empty"},"Belum ada proyek aktif. ",h("button",{type:"button",className:"jg-link",onClick:openPrj},"Buat proyek →")):[
     h("div",{key:"t",className:"jg-table-wrap"},h("table",{className:"jg-table"},
-      h("thead",null,h("tr",null,h("th",null,"PROYEK"),h("th",{className:"jg-r"},"KONTRAK"),h("th",{style:{width:"30%"}},"DITAGIH / KAS MASUK"),h("th",{className:"jg-r"},"MARGIN"),h("th",null,"TERMIN BERIKUTNYA"))),
-      h("tbody",null,projs.map(p=>{let inv=p.contractValue>0?Math.min(100,p.invoicedAmount/p.contractValue*100):0,paid=p.contractValue>0?Math.min(100,p.paidAmount/p.contractValue*100):0,ms=nextMs(p.projectId),diff=ms?jgDayDiff(today,ms.dueDate):0,mon=ms?jgMonShort[+ms.dueDate.slice(5,7)-1].toUpperCase():"",tone=ms?(ms.invoiceId?"gray":jgTone(diff)):"gray",pc=v=>v.toLocaleString("id-ID",{maximumFractionDigits:0});
+      h("thead",null,h("tr",null,h("th",null,"Proyek"),h("th",{className:"jg-r"},"Kontrak"),h("th",{style:{width:"30%"}},"Ditagih / kas masuk"),h("th",{className:"jg-r"},"Margin"),h("th",null,"Termin berikutnya"))),
+      h("tbody",null,projs.map(p=>{let inv=p.contractValue>0?Math.min(100,p.invoicedAmount/p.contractValue*100):0,paid=p.contractValue>0?Math.min(100,p.paidAmount/p.contractValue*100):0,ms=nextMs(p.projectId),diff=ms?jgDayDiff(today,ms.dueDate):0,mon=ms?jgMonShort[+ms.dueDate.slice(5,7)-1]:"",tone=ms?(ms.invoiceId?"gray":jgTone(diff)):"gray",pc=v=>v.toLocaleString("id-ID",{maximumFractionDigits:0});
         return h("tr",{key:p.projectId},
-          h("td",null,h("div",{className:"jg-strong"},p.name),h("div",{className:"jg-muted-sm"},`${p.code} · ${p.clientName}`)),
+          h("td",null,h("div",{className:"jg-strong",title:p.code},p.name),h("div",{className:"jg-muted-sm jg-faint"},p.clientName)),
           h("td",{className:"jg-r jg-strong"},D(p.contractValue)),
           h("td",null,h("div",{className:"jg-progress"},h("i",{style:{width:inv+"%",background:"#A9C8B7"}}),h("i",{style:{width:paid+"%",background:"#183A2D"}})),h("div",{className:"jg-muted-sm"},`Ditagih ${pc(inv)}% · Kas ${pc(paid)}%`)),
-          h("td",{className:"jg-r"},h("div",{className:"jg-strong"},D(p.netProjectProfit)),h("div",{className:"jg-green jg-sm"},`${p.marginPct.toLocaleString("id-ID",{maximumFractionDigits:1})}%`)),
+          h("td",{className:"jg-r"},h("div",{className:"jg-strong"},D(p.netProjectProfit)),h("div",{className:"jg-muted-sm"},`${p.marginPct.toLocaleString("id-ID",{maximumFractionDigits:1})}%`)),
           h("td",null,ms?h("div",{className:"jg-next"},
-            h("div",{className:"jg-datetile jg-tile-"+tone,"aria-hidden":"true"},h("div",null,mon),h("div",null,String(+ms.dueDate.slice(8,10)))),
+            h("div",{className:"jg-next-date","aria-hidden":"true"},h("div",null,String(+ms.dueDate.slice(8,10))),h("div",null,mon)),
             h("div",{className:"jg-next-text"},h("div",null,jgMilestoneName(ms.title)),h("div",{className:"jg-next-sub"},h("b",null,D(ms.amount)),chip(tone,ms.invoiceId?"Sudah ditagih":diff<0?`Lewat ${-diff} hari`:diff===0?"Hari ini":diff===1?"Besok":`${diff} hari lagi`))))
             :h("span",{className:"jg-muted-sm"},"Semua termin lunas")))}))))
     ,h("div",{key:"l",className:"jg-legend-inline"},h("span",null,h("i",{style:{background:"#183A2D"}}),"Kas masuk"),h("span",null,h("i",{style:{background:"#A9C8B7"}}),"Sudah ditagih"))]);
@@ -273,6 +263,14 @@ function jgDashboard({engine:e,pulse:a,emergencyBuffer:buf,allocationPolicy:pol,
     kpis,
     h("section",{className:"jg-row2"},alloc,attention),
     projTable);
+}
+function jgKebab({items,light}){
+  let h=_.createElement,[open,setOpen]=_.useState(!1),ref=_.useRef(null);
+  _.useEffect(()=>{if(!open)return;let off=ev=>{ref.current&&!ref.current.contains(ev.target)&&setOpen(!1)},esc=ev=>{ev.key==="Escape"&&setOpen(!1)};document.addEventListener("mousedown",off);document.addEventListener("keydown",esc);return()=>{document.removeEventListener("mousedown",off);document.removeEventListener("keydown",esc)}},[open]);
+  return h("div",{ref,className:"jg-kebab"+(light?" jg-kebab-light":"")},
+    h("button",{type:"button","aria-label":"Menu lainnya","aria-haspopup":"menu","aria-expanded":open,className:"jg-kebab-btn",onClick:()=>setOpen(o=>!o)},
+      h("svg",{width:16,height:16,viewBox:"0 0 24 24",fill:"currentColor","aria-hidden":"true"},h("circle",{cx:12,cy:5,r:1.75}),h("circle",{cx:12,cy:12,r:1.75}),h("circle",{cx:12,cy:19,r:1.75}))),
+    open&&h("div",{role:"menu",className:"jg-kebab-menu"},items.map((it,i)=>h("button",{key:i,type:"button",role:"menuitem",className:"jg-kebab-item",onClick:()=>{setOpen(!1);it.onClick()}},it.label))));
 }
 function jgBufferCard({value,onChange}){
   let h=_.createElement,presets=[0,3e6,5e6,1e7,15e6];
