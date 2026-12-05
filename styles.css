@@ -271,7 +271,7 @@ main div[class*="bg-[#151412]"].rounded-md,main div[class*="bg-[#151412]"].round
 /* ===== Jagora P7: invoice & kuitansi documents ===== */
 .jg-doc-frame{border:1px solid #E5E3DC;border-radius:4px;background:#fff;overflow-x:auto}
 .jg-doc{--ink:#151412;--mute:#6E6A61;--rule:#E5E3DC;display:flex;flex-direction:column;color:var(--ink);background:#fff;font-size:9pt;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.jg-doc-invoice{gap:7mm;padding:10mm 11mm;min-width:560px}
+.jg-doc-invoice{gap:3.2mm;padding:8mm 10mm;min-width:560px;font-size:8.5pt}
 .jg-doc-receipt{gap:5mm;padding:8mm 10mm;min-width:560px}
 .jg-doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;padding-bottom:5mm;border-bottom:1px solid var(--ink)}
 .jg-doc-from{display:flex;gap:3.5mm;align-items:flex-start;color:var(--mute);font-size:8pt;line-height:1.5}
@@ -301,11 +301,19 @@ main div[class*="bg-[#151412]"].rounded-md,main div[class*="bg-[#151412]"].round
 .jg-doc-table .jg-c-qty{width:12mm;text-align:right}
 .jg-doc-table .jg-c-price,.jg-doc-table .jg-c-amt{width:32mm;text-align:right;white-space:nowrap}
 .jg-doc-desc{font-weight:500}
-.jg-doc-sum{width:76mm;margin-left:auto}
+.jg-doc-sum{width:100%}
 .jg-doc-total{border-top:1px solid var(--ink);padding-top:2mm;margin-top:1mm;font-size:11pt}
 .jg-doc-total dt,.jg-doc-total dd{color:var(--ink);font-weight:600}
 .jg-doc-due dd{font-weight:600}
-.jg-doc-bottom{display:grid;grid-template-columns:1fr 56mm;gap:10mm;align-items:end;margin-top:4mm}
+.jg-doc-mid{display:grid;grid-template-columns:1fr 74mm;gap:10mm;align-items:start}
+.jg-doc-left{display:flex;flex-direction:column;gap:3mm}
+.jg-doc-left .jg-doc-sign{width:52mm;text-align:left}
+.jg-doc-invoice .jg-doc-sign-space{height:10mm}
+.jg-doc-invoice .jg-doc-head{padding-bottom:3.5mm}
+.jg-doc-invoice .jg-doc-title{font-size:17pt}
+.jg-doc-invoice .jg-doc-facts,.jg-doc-invoice .jg-doc-sum,.jg-doc-invoice .jg-doc-bank{gap:.6mm}
+.jg-doc-invoice .jg-doc-table td{padding:2mm 2.5mm}
+.jg-doc-invoice .jg-doc-total{padding-top:1.2mm;margin-top:.6mm;font-size:10pt}
 .jg-doc-invoice .jg-doc-foot{margin-top:auto}
 .jg-doc-pay p{margin:0 0 1mm}
 .jg-doc-bank{max-width:80mm;margin-bottom:1.5mm}
@@ -341,16 +349,43 @@ main div[class*="bg-[#151412]"].rounded-md,main div[class*="bg-[#151412]"].round
   .jg-doc-head{flex-direction:column;gap:12px}
   .jg-doc-id{text-align:left}
   .jg-doc-title{font-size:22px}
-  .jg-doc-parties,.jg-doc-bottom,.jg-rc-bottom{grid-template-columns:1fr;gap:16px}
+  .jg-doc-parties,.jg-doc-mid,.jg-rc-bottom{grid-template-columns:1fr;gap:16px}
   .jg-doc-table .jg-c-qty,.jg-doc-table .jg-c-price{display:none}
   .jg-doc-sum{width:100%}
   .jg-rc-line{grid-template-columns:1fr;gap:2px}
-  .jg-doc-sign{text-align:left}.jg-doc-sign-space{height:36px}
+  .jg-doc-left .jg-doc-sign{width:auto}.jg-doc-sign{text-align:left}.jg-doc-sign-space{height:36px}
   .jg-doc-foot{flex-direction:column;gap:2px}
 }
 @media print{
   body.jg-printing-invoice .jg-doc-frame{border:0!important}
   body.jg-printing-invoice .jg-inv-sheet.jg-doc{box-sizing:border-box;margin:0;border:0;border-radius:0;overflow:hidden;break-inside:avoid;page-break-after:avoid;min-width:0;display:flex!important}
-  body.jg-printing-invoice .jg-doc-invoice{width:210mm;height:296mm;padding:16mm 17mm 14mm}
+  body.jg-printing-invoice .jg-doc-invoice{width:210mm;height:147mm;padding:8mm 11mm}
   body.jg-printing-invoice .jg-doc-receipt{width:210mm;height:147mm;padding:9mm 12mm}
 }
+
+/* ===== Jagora P8: login & akun ===== */
+.jg-auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 16px;background:radial-gradient(760px 520px at 92% 4%,rgba(120,186,150,.75) 0%,rgba(120,186,150,0) 70%),radial-gradient(720px 520px at 2% 98%,rgba(242,196,128,.7) 0%,rgba(242,196,128,0) 70%),#EDEFE8;color:#151412}
+.jg-auth-card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px;padding:28px 26px;border:1px solid rgba(255,255,255,.65);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.5) 100%);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 50px rgba(21,20,18,.12)}
+.jg-auth-wait{align-items:center;text-align:center;color:#6E6A61;font-size:13px}
+.jg-auth-brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.jg-auth-logo{height:26px;width:auto}
+.jg-auth-title{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+.jg-auth-sub{font-size:13px;color:#6E6A61;margin-top:-8px}
+.jg-auth-form{display:flex;flex-direction:column;gap:12px}
+.jg-auth-field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:500;color:#4B4840}
+.jg-auth-field input{border:1px solid rgba(21,20,18,.12);border-radius:10px;background:rgba(255,255,255,.85);padding:10px 12px;font-size:14px;color:#151412}
+.jg-auth-field input:focus{outline:2px solid #183A2D;outline-offset:1px;border-color:transparent}
+.jg-auth-btn{margin-top:4px;border:0;border-radius:999px;background:#183A2D;color:#fff;padding:11px 16px;font-size:14px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(24,58,45,.22)}
+.jg-auth-btn:hover{background:#122D23}
+.jg-auth-btn:disabled{opacity:.6;cursor:not-allowed}
+.jg-auth-link{align-self:center;border:0;background:none;color:#183A2D;font-size:13px;font-weight:500;padding:4px}
+.jg-auth-link:hover{text-decoration:underline}
+.jg-auth-msg{border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.4}
+.jg-auth-msg.is-err{background:#FBECEB;color:#9E3B33;border:1px solid #ECC8C5}
+.jg-auth-msg.is-ok{background:#EAF1ED;color:#183A2D;border:1px solid #C8DCD1}
+.jg-auth-foot{font-size:12px;color:#6E6A61}
+.jg-user{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);font-size:12px}
+.jg-user-mail{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4B4840}
+.jg-user-out{flex-shrink:0;border:0;background:none;color:#9E3B33;font-weight:500;font-size:12px;padding:2px 4px}
+.jg-user-out:hover{text-decoration:underline}
+@media (prefers-reduced-transparency:reduce){.jg-auth-card{background:#fff;backdrop-filter:none}}
