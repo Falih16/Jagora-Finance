@@ -475,3 +475,43 @@ main div[class*="bg-[#151412]"].rounded-md,main div[class*="bg-[#151412]"].round
 .jg-pick-text{min-width:0;display:flex;flex-direction:column}
 .jg-pick-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jg-pick-text small{font-size:11px;color:#6E6A61}
+
+/* ===== Jagora P11: bagi hasil tim ===== */
+.jg-pool-info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:11px;color:#6E6A61}
+.jg-pool-info b{font-weight:600;color:#151412;font-variant-numeric:tabular-nums}
+.jg-dist-warns{display:flex;flex-direction:column;gap:6px}
+.jg-dist-confirm{display:flex;flex-direction:column;gap:16px;padding:20px;font-size:13px;color:#151412}
+.jg-dist-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jg-dist-facts dt{font-size:11px;color:#6E6A61}
+.jg-dist-facts dd{margin:2px 0 0;font-weight:500}
+.jg-dist-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.jg-dist-table th{font-size:11px;font-weight:500;color:#6E6A61;text-align:left;padding:0 0 6px;border-bottom:1px solid #E5E3DC}
+.jg-dist-table td{padding:8px 0;border-bottom:1px solid #F0EEE8}
+.jg-dist-table tfoot td{border-bottom:0;font-weight:600;color:#183A2D}
+.jg-dist-table .jg-r{text-align:right;white-space:nowrap;padding-left:12px}
+.jg-dist-sum{display:flex;flex-direction:column;gap:6px;border-top:1px solid #E5E3DC;padding-top:12px}
+.jg-dist-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;color:#4B4840;font-variant-numeric:tabular-nums}
+.jg-dist-line b{font-weight:600;color:#151412;white-space:nowrap}
+.jg-dist-line i{font-style:normal;color:#8A867C;font-size:11px}
+.jg-dist-line.is-muted b{color:#6E6A61}
+.jg-dist-line.is-total{font-size:13px;color:#151412;font-weight:500}
+.jg-dist-line.is-red b{color:#9E3B33}
+.jg-dist-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.jg-dist-spacer{flex:1}
+.jg-dist-hist{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid #E5E3DC}
+.jg-dist-item{border:1px solid #E5E3DC;border-radius:8px;background:#FAF9F6;font-size:12px}
+.jg-dist-item.is-void{opacity:.6}
+.jg-dist-item summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}
+.jg-dist-item summary::-webkit-details-marker{display:none}
+.jg-dist-item-main{flex:1;min-width:0}
+.jg-dist-item-title{font-weight:500;color:#151412}
+.jg-dist-item-sub{font-size:11px;color:#6E6A61;font-variant-numeric:tabular-nums}
+.jg-dist-void{margin-left:4px;font-size:10px;font-weight:600;color:#9E3B33}
+.jg-dist-chev{flex:none;color:#8A867C;transition:transform .15s}
+.jg-dist-item[open] .jg-dist-chev{transform:rotate(180deg)}
+.jg-dist-item-body{display:flex;flex-direction:column;gap:6px;padding:4px 12px 12px;border-top:1px solid #F0EEE8}
+.jg-dist-item-body .jg-dist-line:first-child{padding-top:8px}
+.jg-dist-item-body .jg-dist-actions{padding-top:6px}
+.jg-dist-voidbtn:hover{background:#FBECEB;border-color:#ECC8C5;color:#9E3B33}
+@media (max-width:640px){.jg-dist-facts{grid-template-columns:1fr}.jg-dist-confirm{padding:16px}}
+@media (prefers-reduced-motion:reduce){.jg-dist-chev{transition:none}}
