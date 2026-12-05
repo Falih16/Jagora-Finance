@@ -53,52 +53,12 @@ button.bg-\[\#151412\]:not(:disabled):hover{background-color:#2F2C27;box-shadow:
 /* ===== Jagora P1: invoice sheet (screen + A5 landscape print) ===== */
 .jg-inv-wrap{display:flex;flex-direction:column;gap:1rem}
 .jg-inv-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem;padding-top:.75rem;border-top:1px solid #E5E3DC}
-.jg-inv-sheet{display:flex;flex-direction:column;gap:3.2mm;color:#151412;font-size:8.5pt;line-height:1.35;border:1px solid #E5E3DC;border-radius:.375rem;padding:6mm 7mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.jg-inv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;padding-bottom:3mm;border-bottom:1.5pt solid #151412}
-.jg-inv-brand{display:flex;align-items:center;gap:2.5mm}
-.jg-inv-brand img{height:8mm;width:auto;object-fit:contain}
-.jg-inv-org{font-size:11pt;font-weight:600;letter-spacing:-.01em}
-.jg-inv-tag{font-size:7pt;color:#6E6A61}
-.jg-inv-titlebox{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:.8mm}
-.jg-inv-title{font-size:14pt;font-weight:600;letter-spacing:.04em}
-.jg-inv-no{font-size:8.5pt;font-weight:500;color:#4B4840}
-.jg-badge{display:inline-block;border:1px solid;border-radius:999px;padding:.4mm 2.4mm;font-size:6.5pt;font-weight:600;letter-spacing:.04em}
-.jg-badge-open{background:#F0EEE8;color:#4B4840;border-color:#DEDAD0}
-.jg-badge-partial{background:#FDF6E9;color:#8A5A16;border-color:#EED9B5}
-.jg-badge-overdue{background:#FBECEB;color:#9E3B33;border-color:#ECC8C5}
-.jg-badge-paid{background:#EAF1ED;color:#183A2D;border-color:#C8DCD1}
-.jg-badge-void{background:#F6F5F1;color:#8E8A80;border-color:#E5E3DC;text-decoration:line-through}
-.jg-inv-meta{display:grid;grid-template-columns:1fr auto;gap:6mm}
-.jg-inv-label{font-size:6.5pt;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#8E8A80;margin-bottom:.8mm}
-.jg-inv-client{font-size:10pt;font-weight:600}
-.jg-muted{color:#6E6A61}
-.jg-inv-dates{min-width:58mm}
-.jg-inv-row{display:flex;justify-content:space-between;gap:4mm}
-.jg-inv-row>span:first-child{color:#6E6A61}
-.jg-inv-row>span:last-child{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
-.jg-inv-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.jg-inv-table th{background:#FAF9F6;text-align:left;font-size:6.5pt;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#6E6A61;padding:1.6mm 2.5mm;border-top:1px solid #E5E3DC;border-bottom:1px solid #E5E3DC}
-.jg-inv-table td{padding:2.2mm 2.5mm;border-bottom:1px solid #E5E3DC;vertical-align:top}
-.jg-inv-table th:last-child,.jg-inv-table td:last-child{text-align:right;white-space:nowrap}
-.jg-inv-table td:last-child{font-size:9.5pt;font-weight:600}
-.jg-inv-desc{font-size:9pt;font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.jg-inv-bottom{display:grid;grid-template-columns:1.15fr 1fr;gap:6mm;align-items:start}
-.jg-inv-pay{border:1px solid #E5E3DC;border-radius:1.5mm;background:#FAF9F6;padding:2.5mm 3mm;color:#4B4840}
-.jg-inv-bank .jg-inv-row{padding:.3mm 0}
-.jg-strong>span:last-child{font-weight:700;letter-spacing:.02em;color:#151412}
-.jg-inv-totals{display:flex;flex-direction:column;gap:1.2mm;padding-top:.5mm}
-.jg-inv-grand{border-top:1pt solid #151412;padding-top:1.6mm;margin-top:.5mm;font-size:10.5pt;font-weight:600}
-.jg-inv-grand>span{color:#151412!important;font-weight:600!important}
-.jg-inv-grand>span:last-child{color:#183A2D!important}
-.jg-inv-foot{margin-top:auto;padding-top:2mm;border-top:1px solid #F0EEE8;font-size:6.5pt;color:#8E8A80;text-align:center}
-@media (max-width:640px){.jg-inv-meta,.jg-inv-bottom{grid-template-columns:1fr}.jg-inv-dates{min-width:0}}
 
 @media print{
   /* only the invoice sheet and its ancestors are rendered */
   body.jg-printing-invoice{background:#fff!important;margin:0!important}
   body.jg-printing-invoice *:not(:has(.jg-inv-sheet)):not(.jg-inv-sheet):not(.jg-inv-sheet *){display:none!important}
   body.jg-printing-invoice *:has(.jg-inv-sheet){display:block!important;position:static!important;inset:auto!important;max-height:none!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;width:auto!important;max-width:none!important;backdrop-filter:none!important;transform:none!important;gap:0!important}
-  body.jg-printing-invoice .jg-inv-sheet{box-sizing:border-box;width:210mm;height:148mm;padding:10mm 13mm;margin:0;border:0;border-radius:0;overflow:hidden;break-inside:avoid;page-break-after:avoid}
 }
 
 /* ===== Jagora P2: executive dashboard ===== */
@@ -307,3 +267,90 @@ main button[class*="bg-[#183A2D]"].rounded-md,main button[class*="bg-[#151412]"]
 main div[class*="bg-[#151412]"].rounded-md,main div[class*="bg-[#151412]"].rounded{border-radius:14px}
 @media print{.min-h-screen.flex.bg-\[\#F6F5F1\],body{background:#fff}main .rounded-lg.border.bg-white{box-shadow:none;backdrop-filter:none;background:#fff}}
 @media (prefers-reduced-transparency:reduce){main .rounded-lg.border.bg-white,.min-h-screen.flex>aside>div{background:#fff;backdrop-filter:none}}
+
+/* ===== Jagora P7: invoice & kuitansi documents ===== */
+.jg-doc-frame{border:1px solid #E5E3DC;border-radius:4px;background:#fff;overflow-x:auto}
+.jg-doc{--ink:#151412;--mute:#6E6A61;--rule:#E5E3DC;display:flex;flex-direction:column;color:var(--ink);background:#fff;font-size:9pt;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.jg-doc-invoice{gap:7mm;padding:10mm 11mm;min-width:560px}
+.jg-doc-receipt{gap:5mm;padding:8mm 10mm;min-width:560px}
+.jg-doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;padding-bottom:5mm;border-bottom:1px solid var(--ink)}
+.jg-doc-from{display:flex;gap:3.5mm;align-items:flex-start;color:var(--mute);font-size:8pt;line-height:1.5}
+.jg-doc-logo{height:10mm;width:auto;object-fit:contain}
+.jg-doc-org{font-size:11pt;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:.6mm}
+.jg-doc-id{text-align:right}
+.jg-doc-title{margin:0;font-size:20pt;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.jg-doc-no{margin-top:1.2mm;font-size:9pt;color:var(--mute)}
+.jg-doc-k{font-size:8pt;color:var(--mute);margin-bottom:1mm}
+.jg-doc-client{font-size:10.5pt;font-weight:600}
+.jg-doc-muted{color:var(--mute);font-size:8pt}
+.jg-doc-strong{font-weight:600}
+.jg-doc-parties{display:grid;grid-template-columns:1fr minmax(62mm,auto);gap:10mm}
+.jg-doc-facts,.jg-doc-sum,.jg-doc-bank{margin:0;display:flex;flex-direction:column;gap:1.2mm}
+.jg-doc-fact{display:flex;justify-content:space-between;gap:6mm}
+.jg-doc-fact dt{color:var(--mute)}
+.jg-doc-fact dd{margin:0;text-align:right;font-weight:500}
+.jg-doc-st-late dd{color:#9E3B33}
+.jg-doc-st-paid dd{color:#183A2D}
+.jg-doc-st-void dd{color:var(--mute);text-decoration:line-through}
+.jg-doc-table{width:100%;border-collapse:collapse}
+.jg-doc-table th{text-align:left;font-weight:500;font-size:8pt;color:var(--mute);padding:0 2.5mm 2mm;border-bottom:1px solid var(--ink)}
+.jg-doc-table td{padding:3mm 2.5mm;border-bottom:1px solid var(--rule);vertical-align:top}
+.jg-doc-table th:first-child,.jg-doc-table td:first-child{padding-left:0}
+.jg-doc-table th:last-child,.jg-doc-table td:last-child{padding-right:0}
+.jg-doc-table .jg-c-no{width:8mm;color:var(--mute)}
+.jg-doc-table .jg-c-qty{width:12mm;text-align:right}
+.jg-doc-table .jg-c-price,.jg-doc-table .jg-c-amt{width:32mm;text-align:right;white-space:nowrap}
+.jg-doc-desc{font-weight:500}
+.jg-doc-sum{width:76mm;margin-left:auto}
+.jg-doc-total{border-top:1px solid var(--ink);padding-top:2mm;margin-top:1mm;font-size:11pt}
+.jg-doc-total dt,.jg-doc-total dd{color:var(--ink);font-weight:600}
+.jg-doc-due dd{font-weight:600}
+.jg-doc-bottom{display:grid;grid-template-columns:1fr 56mm;gap:10mm;align-items:end;margin-top:4mm}
+.jg-doc-invoice .jg-doc-foot{margin-top:auto}
+.jg-doc-pay p{margin:0 0 1mm}
+.jg-doc-bank{max-width:80mm;margin-bottom:1.5mm}
+.jg-doc-sign{text-align:center;font-size:8.5pt}
+.jg-doc-sign-space{height:18mm}
+.jg-doc-sign-name{font-weight:600;border-top:1px solid var(--ink);padding-top:1.2mm}
+.jg-doc-foot{display:flex;justify-content:space-between;gap:6mm;padding-top:3mm;border-top:1px solid var(--rule);font-size:7.5pt;color:var(--mute)}
+.jg-doc.is-void .jg-doc-table,.jg-doc.is-void .jg-doc-sum{opacity:.55}
+/* kuitansi */
+.jg-rc-lines{margin:0;display:flex;flex-direction:column}
+.jg-rc-line{display:grid;grid-template-columns:34mm 1fr;gap:4mm;padding:2.2mm 0;border-bottom:1px solid var(--rule)}
+.jg-rc-line dt{color:var(--mute)}
+.jg-rc-line dd{margin:0}
+.jg-rc-words dd{font-style:italic;font-weight:500}
+.jg-rc-bottom{display:grid;grid-template-columns:1fr 52mm;gap:8mm;align-items:end;margin-top:auto}
+.jg-rc-amount{display:flex;flex-direction:column;gap:1.5mm;align-items:flex-start}
+.jg-rc-box{display:inline-flex;align-items:baseline;gap:2mm;border:1px solid var(--ink);padding:2mm 4mm;font-size:14pt}
+.jg-rc-box span{font-size:9pt;color:var(--mute)}
+.jg-rc-box strong{font-weight:600}
+.jg-rc-paid{font-size:8pt;font-weight:600;color:#183A2D;border:1px solid #183A2D;padding:.4mm 2mm}
+.jg-doc-receipt .jg-doc-sign-space{height:13mm}
+/* switch */
+.jg-doc-switch{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.jg-seg{display:inline-flex;border:1px solid #E5E3DC;border-radius:8px;padding:2px;background:#F6F5F1}
+.jg-seg button{border:0;background:transparent;border-radius:6px;padding:.35rem .8rem;font-size:.75rem;font-weight:500;color:#6E6A61}
+.jg-seg button.is-on{background:#fff;color:#151412;box-shadow:0 1px 2px rgba(21,20,18,.08)}
+.jg-doc-select{border:1px solid #E5E3DC;border-radius:6px;padding:.35rem .5rem;font-size:.75rem;background:#fff;max-width:100%}
+.jg-span-all{grid-column:1/-1}
+/* modals stay readable on top of the glass canvas */
+.fixed.inset-0.z-50>.relative.z-10.rounded-lg.border.bg-white{background:rgba(251,251,249,.97)!important;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+@media (max-width:640px){
+  .jg-doc-invoice,.jg-doc-receipt{min-width:0;padding:18px 16px;gap:16px;font-size:12px}
+  .jg-doc-head{flex-direction:column;gap:12px}
+  .jg-doc-id{text-align:left}
+  .jg-doc-title{font-size:22px}
+  .jg-doc-parties,.jg-doc-bottom,.jg-rc-bottom{grid-template-columns:1fr;gap:16px}
+  .jg-doc-table .jg-c-qty,.jg-doc-table .jg-c-price{display:none}
+  .jg-doc-sum{width:100%}
+  .jg-rc-line{grid-template-columns:1fr;gap:2px}
+  .jg-doc-sign{text-align:left}.jg-doc-sign-space{height:36px}
+  .jg-doc-foot{flex-direction:column;gap:2px}
+}
+@media print{
+  body.jg-printing-invoice .jg-doc-frame{border:0!important}
+  body.jg-printing-invoice .jg-inv-sheet.jg-doc{box-sizing:border-box;margin:0;border:0;border-radius:0;overflow:hidden;break-inside:avoid;page-break-after:avoid;min-width:0;display:flex!important}
+  body.jg-printing-invoice .jg-doc-invoice{width:210mm;height:296mm;padding:16mm 17mm 14mm}
+  body.jg-printing-invoice .jg-doc-receipt{width:210mm;height:147mm;padding:9mm 12mm}
+}
