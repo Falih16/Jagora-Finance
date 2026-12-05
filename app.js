@@ -83,7 +83,7 @@ function jgBankForm({engine:a,onDone:t}){
 }
 var jgCloud={client:null,revision:0,queue:Promise.resolve(),skipLocal:!1,migrate:!1,user:null,
   urlType:typeof window<"u"?((String(window.location.hash).match(/type=(invite|recovery|signup|magiclink)/)||[])[1]||""):""};
-function jgCloudCfg(){let c=typeof window<"u"&&window.__JAGORA_SUPABASE__;return c&&c.url&&c.anonKey?c:null}
+function jgCloudCfg(){let c=typeof window<"u"&&window.__JAGORA_SUPABASE__;if(!c||!c.url||!c.anonKey)return null;let u=String(c.url).trim().replace(/\/+$/,"").replace(/\/(rest|auth|storage|realtime|functions)\/v1.*$/i,"").replace(/\/+$/,"");return{url:u,anonKey:String(c.anonKey).trim()}}
 function jgCloudOn(){return!!jgCloudCfg()}
 function jgSb(){
   if(jgCloud.client)return jgCloud.client;
@@ -94,6 +94,7 @@ function jgSb(){
 }
 function jgAuthMsg(err){
   let m=String(err&&err.message||err||"");
+  if(/invalid path specified|invalid api key|no api key/i.test(m))return"Konfigurasi Supabase di index.html salah. Pastikan url berbentuk https://<id-project>.supabase.co (tanpa /rest/v1 atau path lain) dan anonKey adalah anon public key.";
   if(/invalid login credentials/i.test(m))return"Email atau password salah.";
   if(/email not confirmed/i.test(m))return"Email belum dikonfirmasi. Buka link undangan di email Anda terlebih dahulu.";
   if(/rate limit|too many/i.test(m))return"Terlalu banyak percobaan. Coba lagi beberapa menit lagi.";
