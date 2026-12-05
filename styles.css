@@ -460,3 +460,18 @@ main div[class*="bg-[#151412]"].rounded-md,main div[class*="bg-[#151412]"].round
   .jg-term-rule{grid-template-columns:1fr;padding-left:0}
   .jg-deps-head,.jg-dep{padding-left:16px;padding-right:16px}
 }
+
+/* ===== Jagora P10: pilih proyek yang ditampilkan ===== */
+.jg-pick{position:relative}
+.jg-pick-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:320px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #E5E3DC;border-radius:12px;box-shadow:0 12px 32px rgba(21,20,18,.14);padding:6px}
+.jg-pick-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 8px;font-size:12px;color:#6E6A61;border-bottom:1px solid #F0EEE8}
+.jg-pick-head button{border:0;background:none;padding:0;font-size:12px;font-weight:500;color:#183A2D}
+.jg-pick-head button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+.jg-pick-head button:disabled{color:#B5B1A8;cursor:default}
+.jg-pick-list{max-height:320px;overflow-y:auto;padding-top:4px}
+.jg-pick-item{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;font-size:13px;color:#151412}
+.jg-pick-item:hover{background:#F6F5F1}
+.jg-pick-item input{flex:none;width:16px;height:16px;margin-top:2px;accent-color:#183A2D}
+.jg-pick-text{min-width:0;display:flex;flex-direction:column}
+.jg-pick-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jg-pick-text small{font-size:11px;color:#6E6A61}
