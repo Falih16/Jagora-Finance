@@ -79,8 +79,6 @@ button.bg-\[\#151412\]:not(:disabled):hover{background-color:#2F2C27;box-shadow:
 .jg-empty{margin:0;font-size:13px;color:var(--jg-mute)}
 .jg-link{border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:500;color:var(--jg-accent);transition:color .15s}
 .jg-link:hover{text-decoration:underline;text-underline-offset:3px;color:var(--jg-accent-hover)}
-.jg-stack{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;background:#F0EEE8}
-.jg-stack>i{display:block}
 .jg-ledger{display:flex;flex-direction:column}
 .jg-ledger-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:13px}
 .jg-ledger-row+.jg-ledger-row{border-top:1px solid #F0EEE8}
@@ -112,7 +110,6 @@ button.bg-\[\#151412\]:not(:disabled):hover{background-color:#2F2C27;box-shadow:
 /* buffer card on Bagi Hasil Tim */
 .jg-buffer-card{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;background:#fff;border:1px solid #E5E3DC;border-radius:var(--jg-r-surface);padding:16px 20px}
 .jg-buffer-card h2{margin:0;font-size:16px;font-weight:600;color:#151412}
-.jg-buffer-card p{margin:2px 0 0;font-size:12px;color:#4B4840;max-width:460px}
 .jg-buffer-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .jg-buffer-input{width:180px}
 .jg-buffer-presets{display:flex;flex-wrap:wrap;gap:6px}
@@ -126,7 +123,7 @@ div.flex-1.min-w-0:has(> main .jg-dash)>header{background:rgba(246,245,241,.55);
 .jg-dash .jg-card{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 1px 2px rgba(21,20,18,.04),0 8px 24px rgba(21,20,18,.06)}
 .jg-dash .jg-ledger-row+.jg-ledger-row,.jg-dash .jg-att li+li,.jg-dash .jg-table td{border-color:rgba(21,20,18,.07)}
 .jg-dash .jg-table th{border-bottom-color:rgba(21,20,18,.1)}
-.jg-dash .jg-stack,.jg-dash .jg-progress{background:rgba(21,20,18,.07)}
+.jg-dash .jg-progress{background:rgba(21,20,18,.07)}
 .jg-dash .jg-onboard{background:rgba(234,241,237,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 @media print{div.flex-1.min-w-0:has(> main .jg-dash){background:none}.jg-dash .jg-card{box-shadow:none;backdrop-filter:none}}
 
@@ -437,7 +434,6 @@ main button.rounded,main button.rounded-md,main a.rounded,aside button.bg-white{
 .text-\[\#52796F\]{color:#33594C}
 .text-\[10px\],.text-\[11px\]{font-size:12px}
 main h2{font-size:16px;text-wrap:balance}
-.jg-eq-note{text-wrap:pretty}
 main article,main td,main dd,main b{overflow-wrap:break-word}
 
 .bg-\[\#D7D2C6\]{background:#A8A398}
@@ -489,14 +485,11 @@ header.sticky .jg-btn:hover{background:rgba(255,255,255,.92)}
 /* Ringkasan */
 .jg-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"cash att" "pnl att";grid-template-rows:auto 1fr;gap:24px;align-items:start}
 .jg-home-cash{grid-area:cash}.jg-home-att{grid-area:att}.jg-home-pnl{grid-area:pnl}
-.jg-figure-label{font-size:13px;color:var(--jg-mute)}
 .jg-figure{margin-top:2px;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .jg-eq-op{display:inline-block;flex:none;width:14px;color:var(--jg-mute)}
-.jg-eq-sub{margin-top:2px;padding-left:22px;font-size:12px;color:var(--jg-mute)}
 .jg-ledger-row.is-total{font-weight:600}
 .jg-ledger-row.is-total>b{font-weight:600}
 .jg-ledger-row.is-short{color:#9E3B33}
-.jg-eq-note{margin:0;font-size:12px;color:var(--jg-mute)}
 .jg-att-group+.jg-att-group{margin-top:12px}
 .jg-att-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:6px;font-size:13px}
 .jg-att-head h3{margin:0;font-size:13px;font-weight:600}
@@ -587,7 +580,7 @@ header.sticky .jg-btn:hover{background:rgba(255,255,255,.92)}
 @media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}header.sticky,.min-h-screen.flex>aside>div,.min-h-screen.flex>aside button.bg-white,main .rounded-lg.border.bg-white,.jg-card,.jg-buffer-card{background:#fff!important}}
 
 /* ===== Jagora P13: tabung kaca =====
-   Satu bentuk untuk uang yang mengisi wadah: bagian invoice yang sudah dibayar, dan dana bagi hasil. */
+   Satu bentuk untuk uang yang mengisi wadah: invoice, termin, kas, margin, dan dana bagi hasil. */
 .jg-icon{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:30px;height:30px;border:0;border-radius:999px;background:none;color:var(--jg-mute);font-size:13px;font-weight:500}
 .jg-icon:hover{background:var(--jg-accent-soft);color:var(--jg-accent-hover)}
 .jg-icon.is-del:hover{background:#FBECEB;color:#9E3B33}
@@ -597,6 +590,85 @@ header.sticky .jg-btn:hover{background:rgba(255,255,255,.92)}
 .jg-tube>i{position:absolute;inset:auto 0 0;background:linear-gradient(90deg,#4F8A72,#183A2D 80%)}
 .jg-tube.is-late{border-color:#C0625A}
 .jg-tube.is-off{border-style:dashed}
+
+/* margin: tabung rebah, terisi sebesar persennya */
+.jg-margin{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:62px;height:20px;padding:0 8px;overflow:hidden;border:1px solid rgba(21,20,18,.2);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.4) 55%,rgba(255,255,255,.8));vertical-align:middle}
+.jg-margin>i{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#CFE3D7,#A6CBB8)}
+.jg-margin>b{position:relative;font-size:12px;font-weight:500;line-height:1;color:#151412;font-variant-numeric:tabular-nums}
+.jg-margin.is-neg{border-color:#C0625A}
+.jg-margin.is-neg>b{color:#9E3B33}
+.jg-table .jg-margin{margin-top:5px}
+.jg-margin-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+
+/* kartu kas: satu tabung, ruang kiri sumber kas aman, ruang kanan cadangan */
+.jg-cash{display:flex;flex-direction:column;gap:8px}
+.jg-cash-accs{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+.jg-cash-acc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.jg-cash-acc.is-end{margin-left:auto}
+.jg-cash-acc>svg{color:var(--jg-mute)}
+.jg-cash-acc>small{display:none;font-size:12px;color:var(--jg-mute)}
+.jg-cash-acc>b{font-weight:500}
+.jg-cash-tube{display:flex;height:28px;padding:3px;border:1px solid rgba(21,20,18,.2);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.4) 55%,rgba(255,255,255,.8))}
+.jg-cash-tube>span{display:flex;gap:2px;flex-basis:0;min-width:6px;overflow:hidden;border-radius:3px}
+.jg-cash-tube>span:first-child{border-top-left-radius:999px;border-bottom-left-radius:999px}
+.jg-cash-tube>span:last-child{border-top-right-radius:999px;border-bottom-right-radius:999px}
+.jg-cash-wall{flex:none;width:1px;margin:-3px 4px;background:rgba(21,20,18,.28)}
+.jg-cash-tube i{flex-basis:0;min-width:2px;box-shadow:inset 0 7px 6px -5px rgba(255,255,255,.5),inset 0 -6px 6px -5px rgba(21,20,18,.28)}
+.jg-cash-sum{display:flex;align-items:center;gap:10px;font-size:13px;color:#4B4840}
+.jg-cash-sum::before,.jg-cash-sum::after{content:"";flex:1;height:7px;background:linear-gradient(rgba(21,20,18,.28),rgba(21,20,18,.28)) center/100% 1px no-repeat}
+.jg-cash-sum::before{border-left:1px solid rgba(21,20,18,.28)}
+.jg-cash-sum::after{border-right:1px solid rgba(21,20,18,.28)}
+.jg-cash-sum b{font-weight:600;color:#151412}
+.jg-cash-rows .jg-ledger-row{padding:6px 0;align-items:center}
+.jg-dash .jg-cash-rows .jg-ledger-row{border-top:0}
+.jg-dash .jg-cash-rows .is-due{margin-top:6px;padding-top:12px;border-top:1px solid var(--jg-line)}
+.is-due .jg-tube{width:8px;height:18px}
+
+/* 14 hari ke depan: satu kotak satu hari */
+.jg-days{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--jg-mute)}
+.jg-days>span{display:flex;gap:2px}
+.jg-days i{width:7px;height:12px;border:1px solid rgba(21,20,18,.2);border-radius:2px;background:rgba(255,255,255,.6)}
+.jg-days i[class]{border-color:transparent}
+.jg-days .is-red{margin-right:4px;background:#C0625A}
+.jg-days .is-amber{background:#C98A2E}
+.jg-days .is-gray{background:#7B776E}
+
+/* proyek: tanda klien dan baris termin */
+.jg-client{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:#4B4840}
+.jg-client-mark{display:flex;flex:none;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid rgba(21,20,18,.12);border-radius:8px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.45));font-size:12px;font-weight:600;color:#151412}
+.jg-ms-row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:10px 0}
+.jg-ms-text{overflow-wrap:anywhere}
+.jg-ms-do{display:flex;align-items:center;gap:8px}
+@media (max-width:640px){
+  .jg-ms-row{gap:0 12px}
+  .jg-ms-row>.jg-tube{height:auto;min-height:38px;align-self:stretch}
+  .jg-ms-do:has(button){grid-area:2/2/3/4;padding-top:8px}
+}
+
+/* jurnal umum: bejana debit dan kredit */
+.jg-vessel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;color:var(--jg-mute);font-variant-numeric:tabular-nums}
+.jg-vessel>span{display:flex;flex-direction:column}
+.jg-vessel>span:last-child{text-align:right}
+.jg-vessel b{font-size:13px;font-weight:600;color:#151412}
+.jg-vessel>.jg-vessel-u{position:relative;display:block}
+.jg-vessel svg{display:block}
+.jg-vessel-u>b{position:absolute;inset:0 16px 12px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.jg-vessel-glass{fill:rgba(255,255,255,.6)}
+.jg-vessel-wall{fill:none;stroke:rgba(21,20,18,.3)}
+.jg-vessel.is-off b{color:#9E3B33}
+@media (max-width:640px){
+  .jg-vessel.is-off{display:grid;grid-template-columns:auto auto;justify-content:space-between;justify-items:start}
+  .jg-vessel.is-off>.jg-vessel-u{grid-area:1/1/2/3;justify-self:center}
+}
+
+/* layar sentuh tidak bisa menyorot: ikon rekening ditemani namanya */
+@media (max-width:640px),(hover:none){
+  .jg-cash-acc{display:grid;grid-template-columns:15px auto;gap:1px 6px;justify-content:start}
+  .jg-cash-acc.is-end{justify-content:end}
+  .jg-cash-acc>small{display:block}
+  .jg-cash-acc>b{grid-column:1/-1}
+  .jg-cash-acc.is-end>b{text-align:right}
+}
 
 /* daftar invoice */
 .jg-inv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
