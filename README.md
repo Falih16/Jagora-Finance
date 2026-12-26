@@ -7,7 +7,7 @@ Folder ini sengaja disusun **tanpa subfolder** agar seluruh file bisa langsung d
 - `app.js` — Aplikasi lengkap (Double-Entry Ledger Engine + UI React)
 - `styles.css` — Stylesheet Tailwind CSS terkompilasi + DM Sans
 - `jagora-logo.png` — Logo Jagora Technologies transparan
-- `jagora-demo-backup.json` — File data demo siap impor lewat tombol **Pulihkan**
+- `jagora-demo-backup.json` — File data demo, siap dimuat lewat **Kelola data → Pulihkan dari cadangan**
 - `README.md` — Panduan penggunaan & deploy
 - `supabase-setup.sql` — Skrip database untuk login & penyimpanan cloud (opsional)
 
@@ -24,8 +24,12 @@ Folder ini sengaja disusun **tanpa subfolder** agar seluruh file bisa langsung d
 4. Tunggu ±1 menit, aplikasi langsung online dan siap digunakan!
 
 ## Penyimpanan Data
-- Di GitHub Pages (static hosting), semua data otomatis tersimpan di `localStorage` browser Anda setiap perubahan atau saat menekan **Simpan** / `Ctrl+S`.
-- Gunakan tombol **Backup** untuk mengunduh file cadangan `.json` agar aman dipindahkan antar perangkat, dan **Pulihkan** untuk memuatnya kembali (termasuk mencoba `jagora-demo-backup.json`).
+- Di GitHub Pages (static hosting), semua data otomatis tersimpan di `localStorage` browser Anda setiap ada perubahan. Statusnya terlihat di kanan atas (di ponsel: di menu samping). `Ctrl+S` menyimpan saat itu juga, dan tombol **Coba simpan lagi** muncul jika penyimpanan gagal.
+- Tombol **Kelola data** di bagian bawah sidebar berisi tiga hal:
+  - **Unduh cadangan**: menyimpan seluruh data ke satu file `.json`, misalnya untuk dipindahkan ke perangkat lain.
+  - **Pulihkan dari cadangan**: menampilkan isi file dulu, lalu mengganti data setelah Anda setuju (bisa dicoba dengan `jagora-demo-backup.json`).
+  - **Kosongkan data**: menghapus semua data setelah Anda mengetik KOSONGKAN.
+- Sebelum data diganti atau dikosongkan, cadangan data saat itu diunduh otomatis.
 
 ## Login & Penyimpanan Cloud (Supabase, opsional)
 Tanpa pengaturan ini aplikasi berjalan seperti biasa: tanpa login, data hanya di browser. Setelah diaktifkan, aplikasi meminta login dan data tersimpan di Supabase sehingga bisa dibuka dari perangkat mana pun.
